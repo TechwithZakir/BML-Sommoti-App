@@ -1,0 +1,328 @@
+{
+ "app": "sommoti",
+ "charts": [],
+ "content": "[{\"id\":\"2510c39011\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Sommoti</b></span>\",\"col\":12}},{\"id\":\"6ed877ba57\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Request\",\"col\":3}},{\"id\":\"75acf430a7\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Request Type\",\"col\":3}},{\"id\":\"63afaed0fd\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Route\",\"col\":3}},{\"id\":\"c0226b2dc3\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Rule Set\",\"col\":3}},{\"id\":\"a585b07471\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Person\",\"col\":3}},{\"id\":\"ea686f493b\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Role Holder\",\"col\":3}},{\"id\":\"1527390594\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"App\",\"col\":3}},{\"id\":\"a65cc50b7c\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Delegation\",\"col\":3}},{\"id\":\"1952a01898\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"e502d26004\",\"type\":\"card\",\"data\":{\"card_name\":\"Requests\",\"col\":4}},{\"id\":\"255dc96ff2\",\"type\":\"card\",\"data\":{\"card_name\":\"Routing & Rules\",\"col\":4}},{\"id\":\"792cff9dd8\",\"type\":\"card\",\"data\":{\"card_name\":\"People & Roles\",\"col\":4}},{\"id\":\"5e30fb32d5\",\"type\":\"card\",\"data\":{\"card_name\":\"Apps & Delivery\",\"col\":4}}]",
+ "creation": "2026-12-18 12:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "check",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Sommoti",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Requests",
+   "link_count": 5,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Request",
+   "link_count": 0,
+   "link_to": "Sommoti Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Step",
+   "link_count": 0,
+   "link_to": "Sommoti Step",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Decision",
+   "link_count": 0,
+   "link_to": "Sommoti Decision",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Outcome",
+   "link_count": 0,
+   "link_to": "Sommoti Outcome",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Delegation",
+   "link_count": 0,
+   "link_to": "Sommoti Delegation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Routing & Rules",
+   "link_count": 6,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Request Type",
+   "link_count": 0,
+   "link_to": "Sommoti Request Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Route",
+   "link_count": 0,
+   "link_to": "Sommoti Route",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rule Set",
+   "link_count": 0,
+   "link_to": "Sommoti Rule Set",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rule Change",
+   "link_count": 0,
+   "link_to": "Sommoti Rule Change",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "SLA Class",
+   "link_count": 0,
+   "link_to": "Sommoti SLA Class",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Holiday",
+   "link_count": 0,
+   "link_to": "Sommoti Holiday",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "People & Roles",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Person",
+   "link_count": 0,
+   "link_to": "Sommoti Person",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Role",
+   "link_count": 0,
+   "link_to": "Sommoti Role",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Role Holder",
+   "link_count": 0,
+   "link_to": "Sommoti Role Holder",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Passkey",
+   "link_count": 0,
+   "link_to": "Sommoti Passkey",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Apps & Delivery",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "App",
+   "link_count": 0,
+   "link_to": "Sommoti App",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Delivery",
+   "link_count": 0,
+   "link_to": "Sommoti Delivery",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Event",
+   "link_count": 0,
+   "link_to": "Sommoti Event",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Step Up Challenge",
+   "link_count": 0,
+   "link_to": "Sommoti Step Up Challenge",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sommoti",
+ "name": "Sommoti",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 50.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Request",
+   "link_to": "Sommoti Request",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Request Type",
+   "link_to": "Sommoti Request Type",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Route",
+   "link_to": "Sommoti Route",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Rule Set",
+   "link_to": "Sommoti Rule Set",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Person",
+   "link_to": "Sommoti Person",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Role Holder",
+   "link_to": "Sommoti Role Holder",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "App",
+   "link_to": "Sommoti App",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Delegation",
+   "link_to": "Sommoti Delegation",
+   "type": "DocType"
+  }
+ ],
+ "title": "Sommoti"
+}

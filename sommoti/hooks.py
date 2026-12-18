@@ -6,6 +6,19 @@ app_email = "dev@butterfly.example"
 app_license = "Proprietary"
 required_apps = ["butterfly_core"]
 
+app_home = "/desk/sommoti"
+
+# Shows the app on the /apps screen (and as an App icon on the Desktop Icons page).
+add_to_apps_screen = [
+	{
+		"name": "sommoti",
+		"logo": "/assets/sommoti/images/sommoti-logo.svg",
+		"title": "Sommoti",
+		"route": app_home,
+		"sequence_id": 21,
+	}
+]
+
 # Protected by butterfly_core: triggers refuse UPDATE and DELETE; hash chain; locked copy; replay (M20).
 insert_only_doctypes = ["Sommoti Decision", "Sommoti Event", "Sommoti Outcome", "Sommoti Rule Set"]
 
