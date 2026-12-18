@@ -1,0 +1,191 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "decision_id",
+  "step_id",
+  "request_no",
+  "revision",
+  "actor_id",
+  "acting_for_id",
+  "action",
+  "amount_bdt",
+  "reason",
+  "step_up",
+  "channel",
+  "decided_at",
+  "chain_section",
+  "chain_seq",
+  "prev_hash",
+  "row_hash",
+  "locked_ref"
+ ],
+ "fields": [
+  {
+   "fieldname": "decision_id",
+   "fieldtype": "Data",
+   "label": "Decision ID",
+   "reqd": 1,
+   "unique": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "step_id",
+   "fieldtype": "Link",
+   "label": "Step ID",
+   "options": "Sommoti Step",
+   "read_only": 1
+  },
+  {
+   "fieldname": "request_no",
+   "fieldtype": "Link",
+   "label": "Request No",
+   "options": "Sommoti Request",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "revision",
+   "fieldtype": "Int",
+   "label": "Revision",
+   "read_only": 1
+  },
+  {
+   "fieldname": "actor_id",
+   "fieldtype": "Link",
+   "label": "Actor ID",
+   "options": "Sommoti Person",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "acting_for_id",
+   "fieldtype": "Link",
+   "label": "Acting for ID",
+   "options": "Sommoti Person",
+   "read_only": 1
+  },
+  {
+   "fieldname": "action",
+   "fieldtype": "Select",
+   "label": "Action",
+   "options": "approve\napprove_lower\nreturn\nreject",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount_bdt",
+   "fieldtype": "Currency",
+   "label": "Amount BDT",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "read_only": 1
+  },
+  {
+   "fieldname": "step_up",
+   "fieldtype": "Check",
+   "label": "Step up",
+   "read_only": 1
+  },
+  {
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "label": "Channel",
+   "options": "app_web\napp_mobile",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decided_at",
+   "fieldtype": "Datetime",
+   "label": "Decided AT",
+   "read_only": 1
+  },
+  {
+   "fieldname": "chain_section",
+   "fieldtype": "Section Break",
+   "label": "Audit chain",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "chain_seq",
+   "fieldtype": "Int",
+   "label": "Chain seq",
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "prev_hash",
+   "fieldtype": "Data",
+   "label": "Prev hash",
+   "read_only": 1,
+   "no_copy": 1,
+   "length": 64
+  },
+  {
+   "fieldname": "row_hash",
+   "fieldtype": "Data",
+   "label": "Row hash",
+   "read_only": 1,
+   "no_copy": 1,
+   "length": 64
+  },
+  {
+   "fieldname": "locked_ref",
+   "fieldtype": "Data",
+   "label": "Locked copy",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sommoti",
+ "name": "Sommoti Decision",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "autoname": "field:decision_id",
+ "naming_rule": "By fieldname",
+ "in_create": 1,
+ "read_only": 1,
+ "allow_rename": 0,
+ "track_seen": 0,
+ "track_views": 0
+}

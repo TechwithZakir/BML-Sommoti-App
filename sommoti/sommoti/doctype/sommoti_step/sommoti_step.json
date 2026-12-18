@@ -1,0 +1,202 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "step_id",
+  "request_no",
+  "revision",
+  "step_no",
+  "kind",
+  "role_code",
+  "scope",
+  "assignee_id",
+  "acting_for_id",
+  "escalated_to_id",
+  "escalation_only",
+  "sla_class",
+  "status",
+  "opened_at",
+  "due_at",
+  "reminder_at",
+  "escalate_at",
+  "reminded_at",
+  "escalated_at",
+  "consulted",
+  "informed"
+ ],
+ "fields": [
+  {
+   "fieldname": "step_id",
+   "fieldtype": "Data",
+   "label": "Step ID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "request_no",
+   "fieldtype": "Link",
+   "label": "Request No",
+   "options": "Sommoti Request",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "revision",
+   "fieldtype": "Int",
+   "label": "Revision"
+  },
+  {
+   "fieldname": "step_no",
+   "fieldtype": "Int",
+   "label": "Step No",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "check\nconfirm\napprove"
+  },
+  {
+   "fieldname": "role_code",
+   "fieldtype": "Link",
+   "label": "Role code",
+   "options": "Sommoti Role",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "scope",
+   "fieldtype": "Data",
+   "label": "Scope"
+  },
+  {
+   "fieldname": "assignee_id",
+   "fieldtype": "Link",
+   "label": "Assignee ID",
+   "options": "Sommoti Person",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "acting_for_id",
+   "fieldtype": "Link",
+   "label": "Acting for ID",
+   "options": "Sommoti Person"
+  },
+  {
+   "fieldname": "escalated_to_id",
+   "fieldtype": "Link",
+   "label": "Escalated to ID",
+   "options": "Sommoti Person"
+  },
+  {
+   "fieldname": "escalation_only",
+   "fieldtype": "Check",
+   "label": "Escalation only"
+  },
+  {
+   "fieldname": "sla_class",
+   "fieldtype": "Link",
+   "label": "SLA class",
+   "options": "Sommoti SLA Class"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "waiting\nopen\ndone\nskipped\ncancelled",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "opened_at",
+   "fieldtype": "Datetime",
+   "label": "Opened AT"
+  },
+  {
+   "fieldname": "due_at",
+   "fieldtype": "Datetime",
+   "label": "Due AT"
+  },
+  {
+   "fieldname": "reminder_at",
+   "fieldtype": "Datetime",
+   "label": "Reminder AT"
+  },
+  {
+   "fieldname": "escalate_at",
+   "fieldtype": "Datetime",
+   "label": "Escalate AT"
+  },
+  {
+   "fieldname": "reminded_at",
+   "fieldtype": "Datetime",
+   "label": "Reminded AT"
+  },
+  {
+   "fieldname": "escalated_at",
+   "fieldtype": "Datetime",
+   "label": "Escalated AT"
+  },
+  {
+   "fieldname": "consulted",
+   "fieldtype": "JSON",
+   "label": "Consulted"
+  },
+  {
+   "fieldname": "informed",
+   "fieldtype": "JSON",
+   "label": "Informed"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sommoti",
+ "name": "Sommoti Step",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Sommoti Admin",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:step_id",
+ "naming_rule": "By fieldname"
+}

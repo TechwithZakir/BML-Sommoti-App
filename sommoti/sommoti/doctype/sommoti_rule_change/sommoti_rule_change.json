@@ -1,0 +1,112 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "type_code",
+  "rules",
+  "effective_from",
+  "note",
+  "impact",
+  "request_no",
+  "status",
+  "applied_rule_set"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_code",
+   "fieldtype": "Link",
+   "label": "Type code",
+   "options": "Sommoti Request Type",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rules",
+   "fieldtype": "JSON",
+   "label": "Rules",
+   "reqd": 1
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Datetime",
+   "label": "Effective from"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Note",
+   "reqd": 1
+  },
+  {
+   "fieldname": "impact",
+   "fieldtype": "JSON",
+   "label": "Impact",
+   "read_only": 1
+  },
+  {
+   "fieldname": "request_no",
+   "fieldtype": "Link",
+   "label": "Request No",
+   "options": "Sommoti Request",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "draft\nsubmitted\napplied\nrejected\nwithdrawn",
+   "default": "draft",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "applied_rule_set",
+   "fieldtype": "Link",
+   "label": "Applied rule set",
+   "options": "Sommoti Rule Set",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sommoti",
+ "name": "Sommoti Rule Change",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Sommoti Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "description": "A draft matrix for one request type. It routes as SOMMOTI.RULE.CHANGE (Acting CFO checks, CEO approves) and becomes a new Rule Set only after final approval."
+}

@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "field_code",
+  "data_type",
+  "required",
+  "enum_values"
+ ],
+ "fields": [
+  {
+   "fieldname": "field_code",
+   "fieldtype": "Data",
+   "label": "Field code",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "data_type",
+   "fieldtype": "Select",
+   "label": "Data type",
+   "options": "amount_bdt\npercent\ntext\nenum\nbool\ndate",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "required",
+   "fieldtype": "Check",
+   "label": "Required",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enum_values",
+   "fieldtype": "Small Text",
+   "label": "Enum values",
+   "description": "One value per line"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sommoti",
+ "name": "Sommoti Routing Field",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1
+}

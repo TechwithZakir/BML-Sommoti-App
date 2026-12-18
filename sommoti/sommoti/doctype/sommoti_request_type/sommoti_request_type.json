@@ -1,0 +1,118 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "type_code",
+  "app_code",
+  "name_en",
+  "name_bn",
+  "amount_editable",
+  "decide_by_required",
+  "ai_check_role",
+  "version",
+  "routing_fields"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_code",
+   "fieldtype": "Data",
+   "label": "Type code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "app_code",
+   "fieldtype": "Link",
+   "label": "App code",
+   "options": "Sommoti App",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "name_en",
+   "fieldtype": "Data",
+   "label": "Name (English)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "name_bn",
+   "fieldtype": "Data",
+   "label": "Name (Bangla)"
+  },
+  {
+   "fieldname": "amount_editable",
+   "fieldtype": "Select",
+   "label": "Amount editable",
+   "options": "none\nreduce",
+   "default": "none"
+  },
+  {
+   "fieldname": "decide_by_required",
+   "fieldtype": "Check",
+   "label": "Decide by required"
+  },
+  {
+   "fieldname": "ai_check_role",
+   "fieldtype": "Link",
+   "label": "AI check role",
+   "options": "Sommoti Role",
+   "description": "M14: human check inserted before AI-raised requests"
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "default": "1"
+  },
+  {
+   "fieldname": "routing_fields",
+   "fieldtype": "Table",
+   "label": "Routing fields",
+   "options": "Sommoti Routing Field"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sommoti",
+ "name": "Sommoti Request Type",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Sommoti Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:type_code",
+ "naming_rule": "By fieldname",
+ "title_field": "name_en",
+ "show_title_field_in_link": 1
+}

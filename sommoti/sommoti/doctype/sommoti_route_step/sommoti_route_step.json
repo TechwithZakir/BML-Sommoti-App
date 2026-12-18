@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "step_no",
+  "kind",
+  "role_code",
+  "scope",
+  "mode",
+  "sla_class",
+  "consulted",
+  "informed"
+ ],
+ "fields": [
+  {
+   "fieldname": "step_no",
+   "fieldtype": "Int",
+   "label": "Step No",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "check\nconfirm\napprove",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "role_code",
+   "fieldtype": "Link",
+   "label": "Role code",
+   "options": "Sommoti Role",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "scope",
+   "fieldtype": "Select",
+   "label": "Scope",
+   "options": "company\nreq_zone\nreq_branch\nreq_department\ncategory",
+   "default": "company"
+  },
+  {
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "label": "Mode",
+   "options": "one\nany_of\nall_of",
+   "default": "one"
+  },
+  {
+   "fieldname": "sla_class",
+   "fieldtype": "Link",
+   "label": "SLA class",
+   "options": "Sommoti SLA Class",
+   "default": "standard",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "consulted",
+   "fieldtype": "Small Text",
+   "label": "Consulted",
+   "description": "Role codes, one per line"
+  },
+  {
+   "fieldname": "informed",
+   "fieldtype": "Small Text",
+   "label": "Informed",
+   "description": "Role codes, one per line"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sommoti",
+ "name": "Sommoti Route Step",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1
+}

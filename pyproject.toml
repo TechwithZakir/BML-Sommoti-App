@@ -1,0 +1,15 @@
+[project]
+name = "sommoti"
+authors = [{ name = "Butterfly Group, Digital & AI Development", email = "dev@butterfly.example" }]
+description = "Sommoti (সম্মতি): the shared approval service for every Butterfly app"
+requires-python = ">=3.14"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = ["webauthn>=2.2", "requests>=2.32"]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"

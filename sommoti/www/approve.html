@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sommoti · সম্মতি</title>
+<link rel="manifest" href="/assets/sommoti/manifest.webmanifest">
+<link rel="icon" href="/assets/sommoti/images/sommoti-logo-192.png">
+<meta name="theme-color" content="#0B4F80">
+<style>
+  :root { --navy:#0B4F80; --blue:#1097D5; --teal:#00A09C; --orange:#F47728; --red:#ED234D; --lime:#B4C426; --ink:#1F2933; --muted:#52606D; --line:#E4E7EB; --bg:#F5F7FA; }
+  * { box-sizing:border-box; } body { margin:0; font:15px/1.45 "Noto Sans","Noto Sans Bengali",system-ui,sans-serif; color:var(--ink); background:var(--bg); }
+  header { position:sticky; top:0; background:var(--navy); color:#fff; display:flex; align-items:center; gap:10px; padding:10px 14px; z-index:2; }
+  header img { width:34px; height:34px; } header b { font-size:17px; flex:1; } header button { background:transparent; color:#fff; border:1px solid #ffffff66; border-radius:16px; padding:4px 10px; }
+  nav { display:flex; background:#fff; border-bottom:1px solid var(--line); } nav button { flex:1; padding:11px; border:0; background:none; font-weight:600; color:var(--muted); }
+  nav button.on { color:var(--navy); border-bottom:3px solid var(--navy); }
+  main { padding:12px; max-width:760px; margin:0 auto; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:10px; }
+  .row { display:flex; gap:10px; align-items:flex-start; } .grow { flex:1; } .muted { color:var(--muted); font-size:13px; }
+  .amt { font-weight:700; white-space:nowrap; } .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; background:#E6F4FA; color:var(--navy); margin-right:4px; }
+  .over { border-left:5px solid var(--red); } .tag.red { background:#FDE8EC; color:#B3123A; } .tag.flag { background:#FFF1E6; color:#B65400; }
+  .bar { position:sticky; bottom:0; background:#fff; border-top:1px solid var(--line); padding:10px 12px; display:flex; gap:8px; }
+  .btn { flex:1; border:0; border-radius:10px; padding:13px; font-weight:700; font-size:15px; }
+  .approve { background:var(--teal); color:#fff; } .return { background:#fff; color:var(--navy); border:1.5px solid var(--navy); } .reject { background:#fff; color:#B3123A; border:1.5px solid #B3123A; }
+  .check { display:flex; justify-content:space-between; border-top:1px dashed var(--line); padding:6px 0; } .pass { color:#0A7D5A; } .flagged { color:#B65400; }
+  dl { display:grid; grid-template-columns: 40% 60%; margin:0; } dt { color:var(--muted); padding:4px 0; } dd { margin:0; padding:4px 0; font-weight:600; }
+  textarea, input { width:100%; border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; }
+  .route li.done { color:#0A7D5A; } .route li.open { font-weight:700; }
+  .toast { position:fixed; left:50%; bottom:80px; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 16px; border-radius:20px; display:none; }
+</style>
+</head>
+<body>
+<header><img src="/assets/sommoti/images/sommoti-logo-192.png" alt=""><b id="t-title">Sommoti</b><button id="lang">বাংলা</button></header>
+<nav><button id="tab-inbox" class="on"></button><button id="tab-track"></button></nav>
+<main id="view"></main>
+<div class="toast" id="toast"></div>
+<script>
+const CSRF = "{{ csrf_token }}";
+const ME = {{ person_json }};
+const T = {
+  en: { title:"Sommoti", inbox:"My approvals", track:"My requests", empty:"Nothing is waiting for you.", approve:"Approve", approveN:"Approve {n} items",
+        ret:"Return", reject:"Reject", reason:"Reason (needed to return or reject)", lower:"Approve a lower amount (BDT)", back:"Back",
+        due:"Due", overdue:"Past SLA", via:{own:"", delegation:"For a colleague", escalation:"Escalated to you", delegator_view:"Delegated"},
+        bio:"Confirm with fingerprint or face", done:"Done", checks:"Checks", route:"Route", open:"Open in the app that raised it",
+        held:"With", since:"since", notset:"This account is not set up in Sommoti. Ask IT." },
+  bn: { title:"সম্মতি", inbox:"আমার অনুমোদন", track:"আমার অনুরোধ", empty:"আপনার জন্য কিছু অপেক্ষমাণ নেই।", approve:"অনুমোদন", approveN:"{n}টি অনুমোদন করুন",
+        ret:"ফেরত", reject:"প্রত্যাখ্যান", reason:"কারণ (ফেরত বা প্রত্যাখ্যানে আবশ্যক)", lower:"কম পরিমাণ অনুমোদন (টাকা)", back:"পেছনে",
+        due:"শেষ সময়", overdue:"সময় পেরিয়েছে", via:{own:"", delegation:"সহকর্মীর পক্ষে", escalation:"আপনার কাছে পাঠানো", delegator_view:"প্রতিনিধি"},
+        bio:"আঙুলের ছাপ বা মুখ দিয়ে নিশ্চিত করুন", done:"সম্পন্ন", checks:"যাচাই", route:"ধাপসমূহ", open:"মূল অ্যাপে খুলুন",
+        held:"কার কাছে", since:"থেকে", notset:"এই অ্যাকাউন্ট সম্মতিতে নেই। আইটিকে জানান।" } };
+let lang = localStorage.getItem("smt_lang") || "en", tab = "inbox", items = [], selected = new Set();
+const L = (k) => T[lang][k];
+const channel = matchMedia("(pointer:coarse)").matches ? "app_mobile" : "app_web";
+const fmt = (n) => n == null ? "" : "BDT " + Math.round(n).toLocaleString("en-IN");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast = (m) => { const t = document.getElementById("toast"); t.textContent = m; t.style.display = "block"; setTimeout(() => t.style.display = "none", 2600); };
+
+async function call(method, args = {}, post = false) {
+  const url = "/api/method/sommoti.api." + method + (post ? "" : "?" + new URLSearchParams(Object.entries(args).map(([k, v]) => [k, typeof v === "string" ? v : JSON.stringify(v)])));
+  const r = await fetch(url, post ? { method: "POST", headers: { "Content-Type": "application/json", "X-Frappe-CSRF-Token": CSRF }, body: JSON.stringify(args) } : {});
+  const m = (await r.json()).message;
+  if (!m || !m.ok) throw new Error((m && m.error && m.error.message) || "Request failed");
+  return m.data;
+}
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64 = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+
+/** Fingerprint or face (M6): the challenge is bound to these exact items and this action. */
+async function stepUp(stepIds, action, amount) {
+  const { options } = await call("step_up_options", { step_ids: stepIds, action, amount_bdt: amount ?? "" }, true);
+  options.challenge = unb64(options.challenge);
+  options.allowCredentials = (options.allowCredentials || []).map((c) => ({ ...c, id: unb64(c.id) }));
+  const cred = await navigator.credentials.get({ publicKey: options });
+  return { id: cred.id, rawId: b64(cred.rawId), type: cred.type, response: {
+    clientDataJSON: b64(cred.response.clientDataJSON), authenticatorData: b64(cred.response.authenticatorData),
+    signature: b64(cred.response.signature), userHandle: cred.response.userHandle ? b64(cred.response.userHandle) : null } };
+}
+
+function render() {
+  document.getElementById("t-title").textContent = L("title");
+  document.getElementById("lang").textContent = lang === "en" ? "বাংলা" : "English";
+  document.getElementById("tab-inbox").textContent = L("inbox"); document.getElementById("tab-track").textContent = L("track");
+  document.getElementById("tab-inbox").classList.toggle("on", tab === "inbox"); document.getElementById("tab-track").classList.toggle("on", tab === "track");
+  if (!ME.person_id) { document.getElementById("view").innerHTML = `<div class="card">${L("notset")}</div>`; return; }
+  tab === "inbox" ? showInbox() : showTracker();
+}
+
+async function showInbox() {
+  const v = document.getElementById("view");
+  items = await call("inbox", { channel });
+  if (!items.length) { v.innerHTML = `<div class="card muted">${L("empty")}</div>`; return; }
+  v.innerHTML = items.map((i) => `
+    <div class="card ${i.overdue ? "over" : ""}" data-step="${i.step_id}">
+      <div class="row">
+        ${i.all_checks_passed ? `<input type="checkbox" class="pick" data-step="${i.step_id}" data-type="${i.type_code}" style="width:22px;height:22px;margin-top:3px">` : ""}
+        <div class="grow open-item" data-step="${i.step_id}">
+          <div><b>${esc(i.title)}</b></div>
+          <div class="muted">${esc(i.request_no)} · ${esc(i.kind)} · ${L("due")} ${new Date(i.due_at).toLocaleString()}</div>
+          <div>${i.overdue ? `<span class="tag red">${L("overdue")}</span>` : ""}${L("via")[i.via] ? `<span class="tag">${L("via")[i.via]}</span>` : ""}${i.all_checks_passed ? "" : `<span class="tag flag">${L("checks")} ⚑</span>`}</div>
+        </div>
+        <div class="amt">${fmt(i.amount_bdt)}</div>
+      </div>
+    </div>`).join("") + `<div class="bar" id="batchbar" style="display:none"><button class="btn approve" id="batch"></button></div>`;
+  v.querySelectorAll(".open-item").forEach((el) => el.onclick = () => showDetail(items.find((i) => i.step_id === el.dataset.step)));
+  v.querySelectorAll(".pick").forEach((el) => el.onchange = () => { el.checked ? selected.add(el.dataset.step) : selected.delete(el.dataset.step); batchBar(); });
+}
+function batchBar() {
+  const bar = document.getElementById("batchbar"); if (!bar) return;
+  bar.style.display = selected.size >= 2 ? "flex" : "none";
+  document.getElementById("batch").textContent = L("approveN").replace("{n}", selected.size);
+  document.getElementById("batch").onclick = async () => {
+    try {
+      const ids = [...selected];
+      const assertion = await stepUp(ids, "approve");       // one confirmation for the whole batch
+      await call("batch_approve", { step_ids: ids, channel, assertion }, true);
+      selected.clear(); toast(L("done")); render();
+    } catch (e) { toast(e.message); }
+  };
+}
+
+async function showDetail(i) {
+  const d = await call("request_detail", { request_no: i.request_no });
+  const r = d.request, v = document.getElementById("view");
+  v.innerHTML = `
+    <div class="card"><button class="return btn" id="back" style="flex:0;padding:6px 12px">‹ ${L("back")}</button></div>
+    <div class="card"><b>${esc(r.card.title)}</b><div class="muted">${esc(r.request_no)} · rev ${r.revision}</div>
+      <dl>${r.card.fields.map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`).join("")}</dl></div>
+    <div class="card"><b>${L("checks")}</b>${r.card.checks.map((c) => `<div class="check"><span>${esc(c.name)}</span><span class="${c.result === "pass" ? "pass" : "flagged"}">${c.result === "pass" ? "✓" : "⚑ " + esc(c.note || "")}</span></div>`).join("")}</div>
+    <div class="card"><b>${L("route")}</b><ol class="route">${d.steps.filter((s) => s.revision === r.revision).map((s) => `<li class="${s.status}">${esc(s.kind)} · ${esc(s.role_code)} ${s.status === "done" ? "✓" : ""}</li>`).join("")}</ol>
+      <a href="${esc(r.deep_link)}" target="_blank" rel="noopener">${L("open")} ↗</a></div>
+    <div class="card"><textarea id="reason" rows="2" placeholder="${L("reason")}"></textarea>
+      ${i.type_code === "LC.DRAWDOWN" ? `<input id="lower" type="number" min="0" placeholder="${L("lower")}" style="margin-top:8px">` : ""}</div>
+    <div class="bar"><button class="btn reject" id="rej">${L("reject")}</button><button class="btn return" id="ret">${L("ret")}</button><button class="btn approve" id="app">${L("approve")}</button></div>`;
+  document.getElementById("back").onclick = render;
+  const act = async (action) => {
+    try {
+      const reason = document.getElementById("reason").value.trim();
+      const lowerEl = document.getElementById("lower"); const lower = lowerEl && lowerEl.value ? Number(lowerEl.value) : null;
+      const finalAction = action === "approve" && lower ? "approve_lower" : action;
+      let assertion = null;
+      if ((finalAction === "approve" || finalAction === "approve_lower") && (i.needs_step_up || channel === "app_mobile")) {
+        toast(L("bio")); assertion = await stepUp([i.step_id], finalAction, finalAction === "approve_lower" ? lower : null);
+      }
+      await call("decide", { step_id: i.step_id, action: finalAction, reason, amount_bdt: lower ?? "", channel, assertion }, true);
+      toast(L("done")); render();
+    } catch (e) { toast(e.message); }
+  };
+  document.getElementById("app").onclick = () => act("approve");
+  document.getElementById("ret").onclick = () => act("return");
+  document.getElementById("rej").onclick = () => act("reject");
+}
+
+async function showTracker() {
+  const rows = await call("tracker");
+  document.getElementById("view").innerHTML = rows.length ? rows.map((r) => `
+    <div class="card"><b>${esc(r.title)}</b><div class="muted">${esc(r.request_no)} · ${esc(r.status)}${r.held_by ? ` · ${L("held")} ${esc(r.held_by)} ${L("since")} ${new Date(r.held_since).toLocaleString()}` : ""}</div>
+    ${r.status === "returned" ? `<a href="${esc(r.deep_link)}">${L("open")} ↗</a>` : ""}</div>`).join("") : `<div class="card muted">${L("empty")}</div>`;
+}
+
+document.getElementById("lang").onclick = () => { lang = lang === "en" ? "bn" : "en"; localStorage.setItem("smt_lang", lang); render(); };
+document.getElementById("tab-inbox").onclick = () => { tab = "inbox"; render(); };
+document.getElementById("tab-track").onclick = () => { tab = "track"; render(); };
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/assets/sommoti/js/sw.js", { scope: "/" }).catch(() => {});
+render();
+</script>
+</body>
+</html>

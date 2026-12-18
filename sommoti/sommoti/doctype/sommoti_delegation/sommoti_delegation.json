@@ -1,0 +1,118 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "delegation_id",
+  "delegator_id",
+  "delegate_id",
+  "type_codes",
+  "amount_limit_bdt",
+  "valid_from",
+  "valid_to",
+  "revoked_at",
+  "recorded_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "delegation_id",
+   "fieldtype": "Data",
+   "label": "Delegation ID",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "delegator_id",
+   "fieldtype": "Link",
+   "label": "Delegator ID",
+   "options": "Sommoti Person",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "delegate_id",
+   "fieldtype": "Link",
+   "label": "Delegate ID",
+   "options": "Sommoti Person",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "type_codes",
+   "fieldtype": "JSON",
+   "label": "Type codes",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount_limit_bdt",
+   "fieldtype": "Currency",
+   "label": "Amount limit BDT",
+   "reqd": 1
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Datetime",
+   "label": "Valid from",
+   "reqd": 1
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Datetime",
+   "label": "Valid to",
+   "reqd": 1
+  },
+  {
+   "fieldname": "revoked_at",
+   "fieldtype": "Datetime",
+   "label": "Revoked AT"
+  },
+  {
+   "fieldname": "recorded_by",
+   "fieldtype": "Link",
+   "label": "Recorded by",
+   "options": "User",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sommoti",
+ "name": "Sommoti Delegation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:delegation_id",
+ "naming_rule": "By fieldname",
+ "description": "M9: recorded by the delegator only; at most 30 days; types and a limit; never passed on."
+}

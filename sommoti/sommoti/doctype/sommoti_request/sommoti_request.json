@@ -1,0 +1,232 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 09:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "request_no",
+  "type_code",
+  "app_code",
+  "app_record_id",
+  "app_revision",
+  "revision",
+  "requester_id",
+  "source",
+  "agent_id",
+  "amount_bdt",
+  "approved_amount_bdt",
+  "amount_lowered",
+  "routing",
+  "card",
+  "deep_link",
+  "decide_by",
+  "rule_id",
+  "rule_version",
+  "route_id",
+  "route_version",
+  "config_as_of",
+  "status",
+  "return_count",
+  "submission_key",
+  "submitted_at",
+  "final_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "request_no",
+   "fieldtype": "Data",
+   "label": "Request No",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "type_code",
+   "fieldtype": "Link",
+   "label": "Type code",
+   "options": "Sommoti Request Type",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "app_code",
+   "fieldtype": "Link",
+   "label": "App code",
+   "options": "Sommoti App"
+  },
+  {
+   "fieldname": "app_record_id",
+   "fieldtype": "Data",
+   "label": "App record ID",
+   "search_index": 1
+  },
+  {
+   "fieldname": "app_revision",
+   "fieldtype": "Int",
+   "label": "App revision"
+  },
+  {
+   "fieldname": "revision",
+   "fieldtype": "Int",
+   "label": "Revision"
+  },
+  {
+   "fieldname": "requester_id",
+   "fieldtype": "Link",
+   "label": "Requester ID",
+   "options": "Sommoti Person"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "person\nai_agent"
+  },
+  {
+   "fieldname": "agent_id",
+   "fieldtype": "Data",
+   "label": "Agent ID"
+  },
+  {
+   "fieldname": "amount_bdt",
+   "fieldtype": "Currency",
+   "label": "Amount BDT",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "approved_amount_bdt",
+   "fieldtype": "Currency",
+   "label": "Approved amount BDT"
+  },
+  {
+   "fieldname": "amount_lowered",
+   "fieldtype": "Check",
+   "label": "Amount lowered",
+   "read_only": 1
+  },
+  {
+   "fieldname": "routing",
+   "fieldtype": "JSON",
+   "label": "Routing"
+  },
+  {
+   "fieldname": "card",
+   "fieldtype": "JSON",
+   "label": "Card"
+  },
+  {
+   "fieldname": "deep_link",
+   "fieldtype": "Small Text",
+   "label": "Deep link"
+  },
+  {
+   "fieldname": "decide_by",
+   "fieldtype": "Datetime",
+   "label": "Decide by"
+  },
+  {
+   "fieldname": "rule_id",
+   "fieldtype": "Data",
+   "label": "Rule ID"
+  },
+  {
+   "fieldname": "rule_version",
+   "fieldtype": "Int",
+   "label": "Rule version"
+  },
+  {
+   "fieldname": "route_id",
+   "fieldtype": "Data",
+   "label": "Route ID"
+  },
+  {
+   "fieldname": "route_version",
+   "fieldtype": "Int",
+   "label": "Route version"
+  },
+  {
+   "fieldname": "config_as_of",
+   "fieldtype": "Datetime",
+   "label": "Config as of"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "submitted\nin_approval\nreturned\napproved\napproved_lower\nrejected\nwithdrawn\nlapsed\nheld_no_route",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "return_count",
+   "fieldtype": "Int",
+   "label": "Return count"
+  },
+  {
+   "fieldname": "submission_key",
+   "fieldtype": "Data",
+   "label": "Submission key",
+   "unique": 1
+  },
+  {
+   "fieldname": "submitted_at",
+   "fieldtype": "Datetime",
+   "label": "Submitted AT"
+  },
+  {
+   "fieldname": "final_at",
+   "fieldtype": "Datetime",
+   "label": "Final AT"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-14 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sommoti",
+ "name": "Sommoti Request",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Sommoti Admin",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "Internal Audit",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 0,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:request_no",
+ "naming_rule": "By fieldname"
+}
